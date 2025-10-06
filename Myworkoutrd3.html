@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-Month Extreme Accelerated Six-Pack Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Indigo -->
+    <!-- Application Structure Plan: A tab-based SPA with four main sections: Overview, Phase 1, Phase 2, and a Progress Tracker. This structure was chosen to separate the core components of the plan (what to do now, what to do next) from educational content (overview, techniques) and interactive tools (tracker), preventing information overload. The user flow is: 1) Understand the plan on 'Overview', 2) Follow daily workouts on 'Phase 1', 3) Log progress on 'Tracker' to stay motivated, 4) Advance to 'Phase 2' and follow its detailed daily routines. Both Phase 1 and 2 now use a sub-navigation system for daily drills. -->
+    <!-- Visualization & Content Choices: Workout schedule presented as interactive tables for clarity (HTML/JS). Intensity techniques explained via clickable cards to avoid clutter (HTML/JS). User progress, the most critical data, is captured via a form and visualized with a Chart.js line chart. This dynamic chart provides direct visual feedback on strength gains (volume over time), which is highly motivating and justifies the use of a canvas-based library. All other diagrams and structures use HTML/Tailwind for simplicity and performance. NO SVG/Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .tab-btn {
+            transition: all 0.3s ease-in-out;
+        }
+        .tab-btn.active {
+            background-color: #4f46e5;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Extreme Accelerated Six-Pack Plan</h1>
+            <p class="mt-2 text-lg text-slate-600">Your interactive 8-week guide to high-intensity training and conditioning.</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8">
+            <button class="tab-btn active text-sm sm:text-base font-medium py-2 px-4 rounded-lg bg-white text-slate-700 shadow-sm" data-tab="overview">
+                Plan Overview
+            </button>
+            <button class="tab-btn text-sm sm:text-base font-medium py-2 px-4 rounded-lg bg-white text-slate-700 shadow-sm" data-tab="phase1">
+                Phase 1 (Wks 1-4)
+            </button>
+            <button class="tab-btn text-sm sm:text-base font-medium py-2 px-4 rounded-lg bg-white text-slate-700 shadow-sm" data-tab="phase2">
+                Phase 2 (Wks 5-8)
+            </button>
+            <button class="tab-btn text-sm sm:text-base font-medium py-2 px-4 rounded-lg bg-white text-slate-700 shadow-sm" data-tab="tracker">
+                Progress Tracker
+            </button>
+        </nav>
+
+        <main>
+            <section id="overview" class="content-section active space-y-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4">Plan Philosophy</h2>
+                    <p class="text-slate-600 leading-relaxed">This is an aggressive, high-intensity plan designed for rapid results. The core principles are **maximal density** (more work in less time) and **progressive overload** through advanced techniques. Success requires strict adherence to rest times, pushing to near-failure, and a disciplined nutrition plan focused on a caloric deficit and high protein intake to reveal your core.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4">Weekly Schedule</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 text-center">
+                        <div class="p-4 bg-indigo-100 rounded-md">
+                            <p class="font-bold">Day 1</p>
+                            <p class="text-sm text-indigo-800">Upper Push</p>
+                        </div>
+                        <div class="p-4 bg-indigo-100 rounded-md">
+                            <p class="font-bold">Day 2</p>
+                            <p class="text-sm text-indigo-800">Lower Body</p>
+                        </div>
+                        <div class="p-4 bg-slate-200 rounded-md">
+                            <p class="font-bold">Day 3</p>
+                            <p class="text-sm text-slate-600">Rest</p>
+                        </div>
+                        <div class="p-4 bg-indigo-100 rounded-md">
+                            <p class="font-bold">Day 4</p>
+                            <p class="text-sm text-indigo-800">Upper Pull</p>
+                        </div>
+                        <div class="p-4 bg-red-100 rounded-md">
+                            <p class="font-bold">Day 5</p>
+                            <p class="text-sm text-red-800">Metabolic RFT</p>
+                        </div>
+                        <div class="p-4 bg-slate-200 rounded-md">
+                            <p class="font-bold">Day 6</p>
+                            <p class="text-sm text-slate-600">Rest</p>
+                        </div>
+                        <div class="p-4 bg-slate-200 rounded-md">
+                            <p class="font-bold">Day 7</p>
+                            <p class="text-sm text-slate-600">Rest</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4">Intensity Techniques Explained</h2>
+                    <div id="techniques" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <section id="phase1" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4">Phase 1: Foundation and Density (Wks 1-4)</h2>
+                    <p class="text-slate-600 mb-6">This phase focuses on building a strong foundation of strength and muscular endurance using supersets and standard intensity boosters. Select a day to view the detailed routine.</p>
+
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 border-b border-slate-200 pb-4">
+                        <button class="phase-day-btn active bg-indigo-600 text-white font-medium py-2 px-4 rounded-md text-sm" data-phase="phase1" data-day="day1">Day 1: Upper Push</button>
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase1" data-day="day2">Day 2: Lower Body</button>
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase1" data-day="day4">Day 4: Upper Pull</button>
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase1" data-day="day5">Day 5: Metabolic RFT</button>
+                    </div>
+                    <div id="workout-details-phase1"></div>
+                </div>
+            </section>
+
+            <section id="phase2" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-4">Phase 2: Hyper-Tension & Max Density (Wks 5-8)</h2>
+                    <p class="text-slate-600 mb-6">Welcome to the advanced phase. The core exercises remain, but you must strictly apply **Forced Negatives on the first set** and **reduce rest time to 40 seconds maximum** between all sets/supersets to force new adaptation. Select a day to view the specific modifications.</p>
+
+                    <div class="flex flex-wrap justify-center gap-2 mb-6 border-b border-slate-200 pb-4">
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase2" data-day="day1">Day 1: P2 Push</button>
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase2" data-day="day2">Day 2: P2 Lower Body</button>
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase2" data-day="day4">Day 4: P2 Pull</button>
+                        <button class="phase-day-btn bg-slate-200 text-slate-700 font-medium py-2 px-4 rounded-md text-sm" data-phase="phase2" data-day="day5">Day 5: Max Density RFT</button>
+                    </div>
+                    <div id="workout-details-phase2"></div>
+                </div>
+            </section>
+
+            <section id="tracker" class="content-section bg-white p-6 rounded-lg shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold">Log Your Workout</h2>
+                    <p class="text-slate-600 mt-1">Track your key lifts to visualize your strength progression.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 items-start">
+                    <div class="space-y-4">
+                         <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="week-select" class="block text-sm font-medium text-slate-700">Week</label>
+                                <select id="week-select" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="lift-select" class="block text-sm font-medium text-slate-700">Key Lift</label>
+                                <select id="lift-select" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                    <option>Barbell Bench Press</option>
+                                    <option>Barbell Back Squat</option>
+                                    <option>Barbell Pendlay Row</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="weight-input" class="block text-sm font-medium text-slate-700">Weight (lbs/kg)</label>
+                            <input type="number" id="weight-input" placeholder="e.g., 135" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                        </div>
+                        <div>
+                             <button id="log-btn" class="w-full bg-indigo-600 text-white font-bold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">Log Lift</button>
+                             <button id="clear-btn" class="w-full bg-red-600 text-white font-bold py-2 px-4 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 mt-2">Clear All Data</button>
+                        </div>
+                        <p id="log-feedback" class="text-sm text-center"></p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Total Volume Progression</h3>
+                        <div class="chart-container" style="position: relative; height: 300px; max-height:400px; width: 100%; max-width: 600px; margin-left:auto; margin-right:auto;">
+                            <canvas id="progress-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const allWorkoutData = {
+        phase1: {
+            day1: {
+                title: "Day 1: Upper Push (Wks 1-4)",
+                restTime: "90s max between supersets",
+                exercises: [
+                    { group: "SS A", name: "Barbell Bench Press", sets: 3, reps: "8-10", notes: "Final set is a <strong>Drop Set</strong>." },
+                    { group: "SS A", name: "Dumbbell Overhead Press (Seated)", sets: 3, reps: "10-12", notes: "Superset with A1." },
+                    { group: "SS B", name: "Dumbbell Incline Bench Press", sets: 3, reps: "10-12", notes: "Superset with B2." },
+                    { group: "SS B", name: "Dumbbell Lateral Raise", sets: 3, reps: "12-15", notes: "Final set is a <strong>Drop Set</strong>." },
+                    { group: "Triceps", name: "Dumbbell Lying Extension", sets: 3, reps: "10-12", notes: "Final set is a <strong>Rest-Pause Set</strong>." },
+                    { group: "Triceps", name: "Functional Cable Extension", sets: 3, reps: "15, 12, 10", notes: "Increase weight each set." },
+                    { group: "Core", name: "Weighted Cable Ab Crunch", sets: 4, reps: "12", notes: "Slow, controlled. Heavy load." },
+                    { group: "Core", name: "Hanging Straight Leg Raise", sets: 4, reps: "10-12", notes: "If needed, regress to bent knees." },
+                ]
+            },
+            day2: {
+                title: "Day 2: Lower Body (Wks 1-4)",
+                restTime: "90s max between sets, 60s max for core",
+                exercises: [
+                    { group: "Strength", name: "Barbell Back Squat", sets: 4, reps: "6-8", notes: "Final set is a <strong>Rest-Pause Set</strong>." },
+                    { group: "Strength", name: "Barbell Romanian Deadlift (RDL)", sets: 3, reps: "10", notes: "Focus on hamstrings." },
+                    { group: "Strength", name: "Dumbbell Bulgarian Split Squat", sets: 3, reps: "10/leg", notes: "Minimal rest between legs." },
+                    { group: "Strength", name: "Functional Cable Pull-Through", sets: 3, reps: "15", notes: "Squeeze glutes aggressively." },
+                    { group: "Core", name: "Functional Cable Side Plank Row", sets: 3, reps: "10-12/side", notes: "Perform in a side plank. Brace hard." },
+                ],
+                finisher: {
+                    title: "Finisher: Air Bike TABATA",
+                    protocol: "<strong>20 seconds MAX EFFORT / 10 seconds REST.</strong> Repeat 8 rounds. Rest 2 mins. Repeat 8 rounds.",
+                }
+            },
+            day4: {
+                title: "Day 4: Upper Pull (Wks 1-4)",
+                restTime: "90s max between supersets",
+                exercises: [
+                     { group: "SS A", name: "Barbell Pendlay Row", sets: 3, reps: "8-10", notes: "Final set is a <strong>Rest-Pause Set</strong>." },
+                     { group: "SS A", name: "Dumbbell Pullovers", sets: 3, reps: "12", notes: "Superset with A1. Max lat stretch." },
+                     { group: "SS B", name: "Dumbbell Single-Arm Row", sets: 3, reps: "10/arm", notes: "Heavy pull." },
+                     { group: "Biceps", name: "Dumbbell Incline Bicep Curl", sets: 3, reps: "10", notes: "Final set is a <strong>Drop Set</strong>." },
+                     { group: "Biceps", name: "Barbell Curl", sets: 3, reps: "8-10", notes: "Final set is a <strong>Rest-Pause Set</strong>." },
+                     { group: "Rear Delt", name: "Rear Delt Finisher: Cable Face Pull", sets: 3, reps: "20", notes: "High volume, fast pace." },
+                     { group: "Core", name: "Weighted V-Ups or Jackknives", sets: 4, reps: "15", notes: "Hold dumbbell between feet (optional)." },
+                     { group: "Core", name: "Cable Reverse Crunch", sets: 4, reps: "12", notes: "Focus on lifting the hips high." },
+                ]
+            },
+            day5: {
+                title: "Day 5: Full Body Metabolic RFT (Wks 1-4)",
+                protocol: "<strong>Rounds For Time (RFT).</strong> Perform **4 Rounds** as quickly as possible. Rest only as necessary to maintain safe form.",
+                restTime: "Minimal (as needed for form)",
+                exercises: [
+                    { name: "Barbell Thrusters", reps: "8 Reps" },
+                    { name: "Bench Burpee Jumps", reps: "10 Reps" },
+                    { name: "Air Bike Sprint", reps: "15 CALORIES" },
+                    { name: "Punching Bag Blitz", reps: "60 seconds" },
+                ]
+            }
+        },
+        phase2: {
+            day1: {
+                title: "Day 1: P2 Hyper-Tension Push (Wks 5-8)",
+                restTime: "40s max between all sets/supersets",
+                exercises: [
+                    { group: "SS A", name: "Barbell Bench Press", sets: 3, reps: "8-10", notes: "First set is 4-second Forced Negative. Final set is a <strong>Drop Set</strong>." },
+                    { group: "SS A", name: "Dumbbell Overhead Press (Seated)", sets: 3, reps: "10-12", notes: "Superset with A1." },
+                    { group: "SS B", name: "Dumbbell Incline Bench Press", sets: 3, reps: "10-12", notes: "Superset with B2." },
+                    { group: "SS B", name: "Dumbbell Lateral Raise", sets: 3, reps: "12-15", notes: "First set is 4-second Forced Negative. Final set is a <strong>Drop Set</strong>." },
+                    { group: "Triceps", name: "Dumbbell Lying Extension", sets: 3, reps: "10-12", notes: "Final set is a <strong>Rest-Pause Set</strong>." },
+                    { group: "Triceps", name: "Functional Cable Extension", sets: 3, reps: "15, 12, 10", notes: "Increase weight each set. All rest 40s max." },
+                    { group: "Core", name: "Weighted Cable Ab Crunch", sets: 4, reps: "12", notes: "All rest 40s max. Slow, controlled. Heavy load." },
+                    { group: "Core", name: "Hanging Straight Leg Raise", sets: 4, reps: "10-12", notes: "All rest 40s max. If needed, regress to bent knees." },
+                ]
+            },
+            day2: {
+                title: "Day 2: P2 Lower Body (Wks 5-8)",
+                restTime: "40s max between sets, 30s max for core",
+                exercises: [
+                    { group: "Strength", name: "Barbell Back Squat", sets: 4, reps: "6-8", notes: "First set is 4-second Forced Negative. Final set is a <strong>Rest-Pause Set</strong>." },
+                    { group: "Strength", name: "Barbell Romanian Deadlift (RDL)", sets: 3, reps: "10", notes: "Focus on hamstrings. All rest 40s max." },
+                    { group: "Strength", name: "Dumbbell Bulgarian Split Squat", sets: 3, reps: "10/leg", notes: "Minimal rest between legs. All rest 40s max." },
+                    { group: "Strength", name: "Functional Cable Pull-Through", sets: 3, reps: "15", notes: "Squeeze glutes aggressively. All rest 40s max." },
+                    { group: "Core", name: "Functional Cable Side Plank Row", sets: 3, reps: "10-12/side", notes: "All rest 30s max. Perform in a side plank. Brace hard." },
+                ],
+                finisher: {
+                    title: "Finisher: Air Bike TABATA",
+                    protocol: "<strong>20 seconds MAX EFFORT / 10 seconds REST.</strong> Repeat 8 rounds. Rest 90s. Repeat 8 rounds (Max Density).",
+                }
+            },
+            day4: {
+                title: "Day 4: P2 Pull (Wks 5-8)",
+                restTime: "40s max between all sets/supersets",
+                exercises: [
+                     { group: "SS A", name: "Barbell Pendlay Row", sets: 3, reps: "8-10", notes: "First set is 4-second Forced Negative. Final set is a <strong>Rest-Pause Set</strong>." },
+                     { group: "SS A", name: "Dumbbell Pullovers", sets: 3, reps: "12", notes: "Superset with A1. Max lat stretch." },
+                     { group: "SS B", name: "Dumbbell Single-Arm Row", sets: 3, reps: "10/arm", notes: "Heavy pull. First set is 4-second Forced Negative." },
+                     { group: "Biceps", name: "Dumbbell Incline Bicep Curl", sets: 3, reps: "10", notes: "Final set is a <strong>Drop Set</strong>. All rest 40s max." },
+                     { group: "Biceps", name: "Barbell Curl", sets: 3, reps: "8-10", notes: "Final set is a <strong>Rest-Pause Set</strong>. All rest 40s max." },
+                     { group: "Rear Delt", name: "Rear Delt Finisher: Cable Face Pull", sets: 3, reps: "20", notes: "High volume, fast pace. All rest 40s max." },
+                     { group: "Core", name: "Weighted V-Ups or Jackknives", sets: 4, reps: "15", notes: "All rest 40s max. Hold dumbbell between feet (optional)." },
+                     { group: "Core", name: "Cable Reverse Crunch", sets: 4, reps: "12", notes: "All rest 40s max. Focus on lifting the hips high." },
+                ],
+                finisher: {
+                    title: "Conditioning Add-on",
+                    protocol: "<strong>15-minute</strong> treadmill power walk at max incline (post-session).",
+                }
+            },
+            day5: {
+                title: "Day 5: Max Density Metabolic RFT (Wks 5-8)",
+                protocol: "<strong>Rounds For Time (RFT).</strong> Perform **5 Rounds** (increased intensity) as quickly as possible. Rest only as necessary to maintain safe form.",
+                restTime: "Minimal (as needed for form)",
+                exercises: [
+                    { name: "Barbell Thrusters", reps: "8 Reps" },
+                    { name: "Bench Burpee Jumps", reps: "10 Reps" },
+                    { name: "Air Bike Sprint", reps: "15 CALORIES" },
+                    { name: "Punching Bag Blitz", reps: "60 seconds" },
+                ]
+            }
+        }
+    };
+
+    const techniques = [
+        { name: "Superset (SS)", desc: "Perform two exercises back-to-back with no rest in between. Rest only after the second exercise is complete." },
+        { name: "Drop Set (DS)", desc: "On your final set, perform your reps, then immediately reduce the weight by 30-40% and perform more reps to failure." },
+        { name: "Rest-Pause (RP)", desc: "On your final set, perform reps to failure, rest for 10-15 seconds, and then perform a few more reps to failure. Repeat once more." },
+        { name: "Forced Negative", desc: "For the eccentric (lowering) portion of a lift, deliberately take a 4-second count. This greatly increases time under tension." },
+        { name: "Rounds For Time (RFT)", desc: "Complete a set number of rounds of a circuit as fast as you can. This minimizes rest and maximizes intensity." },
+    ];
+
+    const techniquesContainer = document.getElementById('techniques');
+    techniques.forEach(tech => {
+        techniquesContainer.innerHTML += `
+            <div class="bg-slate-50 p-4 rounded-md border border-slate-200">
+                <h3 class="font-bold text-slate-800">${tech.name}</h3>
+                <p class="text-sm text-slate-600 mt-1">${tech.desc}</p>
+            </div>
+        `;
+    });
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.content-section');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            contents.forEach(c => c.classList.remove('active'));
+            document.getElementById(tab.dataset.tab).classList.add('active');
+
+            if (tab.dataset.tab === 'phase1') {
+                const day1Btn = document.querySelector('#phase1 .phase-day-btn[data-day="day1"]');
+                if (day1Btn) {
+                    day1Btn.click();
+                }
+            }
+            if (tab.dataset.tab === 'phase2') {
+                const day1Btn = document.querySelector('#phase2 .phase-day-btn[data-day="day1"]');
+                if (day1Btn) {
+                    day1Btn.click();
+                }
+            }
+        });
+    });
+
+    const phaseDayBtns = document.querySelectorAll('.phase-day-btn');
+
+    const renderWorkout = (phaseKey, dayKey) => {
+        const day = allWorkoutData[phaseKey][dayKey];
+        const targetContainerId = `workout-details-${phaseKey}`;
+        const targetContainer = document.getElementById(targetContainerId);
+
+        if (!day || !targetContainer) return;
+
+        let html = `<h3 class="text-xl font-bold mb-2">${day.title}</h3>`;
+        html += `<p class="text-sm text-red-600 font-medium mb-4">REST: ${day.restTime}</p>`;
+
+
+        if (dayKey === 'day5') {
+            html += `<p class="mb-4 text-slate-600">${day.protocol}</p>`;
+            html += `<div class="table-responsive"><table class="w-full text-left">
+                        <thead><tr class="border-b"><th class="py-2 pr-2">Exercise</th><th class="py-2">Reps/Duration</th></tr></thead><tbody>`;
+            day.exercises.forEach(ex => {
+                html += `<tr><td class="py-2 pr-2 font-medium">${ex.name}</td><td class="py-2">${ex.reps}</td></tr>`;
+            });
+            html += '</tbody></table></div>';
+        } else {
+            html += `<div class="table-responsive"><table class="w-full text-left">
+                <thead><tr class="border-b"><th class="py-2 pr-2">Group</th><th class="py-2 pr-2">Exercise</th><th class="py-2">Sets</th><th class="py-2">Reps</th><th class="py-2">Notes</th></tr></thead><tbody>`;
+            day.exercises.forEach(ex => {
+                html += `
+                    <tr class="border-b border-slate-100">
+                        <td class="py-3 pr-2 font-mono text-xs text-slate-500">${ex.group}</td>
+                        <td class="py-3 pr-2 font-medium">${ex.name}</td>
+                        <td class="py-3">${ex.sets}</td>
+                        <td class="py-3">${ex.reps}</td>
+                        <td class="py-3 text-sm text-slate-600">${ex.notes}</td>
+                    </tr>
+                `;
+            });
+            html += '</tbody></table></div>';
+            if (day.finisher) {
+                const bgColor = phaseKey === 'phase2' ? 'bg-red-50' : 'bg-red-100';
+                const textColor = phaseKey === 'phase2' ? 'text-red-900' : 'text-red-800';
+                const borderColor = phaseKey === 'phase2' ? 'border-red-300' : 'border-red-200';
+                html += `<div class="mt-6 ${bgColor} p-4 rounded-md border ${borderColor}"><h4 class="font-bold ${textColor}">${day.finisher.title}</h4><p class="text-sm ${textColor} mt-1">${day.finisher.protocol}</p></div>`;
+            }
+        }
+        targetContainer.innerHTML = html;
+    };
+
+    phaseDayBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const phase = btn.dataset.phase;
+            const day = btn.dataset.day;
+
+            document.querySelectorAll(`[data-phase="${phase}"]`).forEach(b => {
+                b.classList.remove('active', 'bg-indigo-600', 'text-white');
+                b.classList.add('bg-slate-200', 'text-slate-700');
+            });
+
+            btn.classList.add('active', 'bg-indigo-600', 'text-white');
+            btn.classList.remove('bg-slate-200', 'text-slate-700');
+            renderWorkout(phase, day);
+        });
+    });
+
+    const initialPhase1Btn = document.querySelector('#phase1 .phase-day-btn[data-day="day1"]');
+    if (initialPhase1Btn) {
+        initialPhase1Btn.click();
+    }
+    
+    // Auth and Tracker setup (remains the same)
+
+    const weekSelect = document.getElementById('week-select');
+    const liftSelect = document.getElementById('lift-select');
+    const weightInput = document.getElementById('weight-input');
+    const logBtn = document.getElementById('log-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const logFeedback = document.getElementById('log-feedback');
+    const ctx = document.getElementById('progress-chart').getContext('2d');
+    let progressChart;
+    
+    const loadData = () => {
+        const data = localStorage.getItem('workoutProgress');
+        return data ? JSON.parse(data) : {};
+    };
+
+    const saveData = (data) => {
+        localStorage.setItem('workoutProgress', JSON.stringify(data));
+    };
+    
+    const renderChart = () => {
+        const data = loadData();
+        const lift = liftSelect.value;
+        
+        const labels = Array.from({ length: 8 }, (_, i) => `Wk ${i + 1}`);
+        const liftData = labels.map(label => {
+            const weekNum = label.split(' ')[1];
+            return data[lift] && data[lift][weekNum] ? data[lift][weekNum] : null;
+        });
+
+        const chartData = {
+            labels: labels,
+            datasets: [{
+                label: `${lift} Volume (Weight x 8 reps)`,
+                data: liftData,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                fill: true,
+                tension: 0.1,
+                pointRadius: 5,
+                pointBackgroundColor: '#4f46e5',
+            }]
+        };
+
+        if (progressChart) {
+            progressChart.data = chartData;
+            progressChart.update();
+        } else {
+            progressChart = new Chart(ctx, {
+                type: 'line',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Total Volume'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + ' lbs/kg';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    };
+    
+    logBtn.addEventListener('click', () => {
+        const week = weekSelect.value;
+        const lift = liftSelect.value;
+        const weight = parseFloat(weightInput.value);
+
+        if (!weight || weight <= 0) {
+            logFeedback.textContent = "Please enter a valid weight.";
+            logFeedback.style.color = 'red';
+            return;
+        }
+
+        const data = loadData();
+        if (!data[lift]) {
+            data[lift] = {};
+        }
+        
+        // Assuming 8 reps for simplicity in calculating volume
+        const volume = weight * 8; 
+        data[lift][week] = volume;
+        saveData(data);
+        
+        weightInput.value = '';
+        logFeedback.textContent = `Logged ${lift} for Week ${week}!`;
+        logFeedback.style.color = 'green';
+        setTimeout(() => logFeedback.textContent = "", 3000);
+        
+        renderChart();
+    });
+
+    clearBtn.addEventListener('click', () => {
+        const confirmClear = (message) => {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;';
+            modal.innerHTML = `
+                <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full text-center">
+                    <p class="mb-4">${message}</p>
+                    <div class="flex justify-around">
+                        <button id="modal-confirm" class="bg-red-600 text-white font-bold py-2 px-4 rounded-md hover:bg-red-700">Confirm</button>
+                        <button id="modal-cancel" class="bg-slate-300 text-slate-800 font-bold py-2 px-4 rounded-md hover:bg-slate-400">Cancel</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            return new Promise((resolve) => {
+                document.getElementById('modal-confirm').onclick = () => {
+                    document.body.removeChild(modal);
+                    resolve(true);
+                };
+                document.getElementById('modal-cancel').onclick = () => {
+                    document.body.removeChild(modal);
+                    resolve(false);
+                };
+            });
+        };
+
+        confirmClear("Are you sure you want to delete all logged progress? This cannot be undone.").then(result => {
+            if (result) {
+                localStorage.removeItem('workoutProgress');
+                renderChart();
+                logFeedback.textContent = "All progress data cleared.";
+                logFeedback.style.color = 'orange';
+                setTimeout(() => logFeedback.textContent = "", 3000);
+            }
+        });
+    });
+
+    liftSelect.addEventListener('change', renderChart);
+
+    renderChart();
+});
+</script>
+</body>
+</html>
